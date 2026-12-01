@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<writers xmlns="http://lucene.apache.org/nutch"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://lucene.apache.org/nutch index-writers.xsd">
+  <writer id="opensearch-local"
+          class="org.apache.nutch.indexwriter.opensearch1x.OpenSearch1xIndexWriter">
+    <parameters>
+      <param name="host" value="{{OPENSEARCH_REST_HOST}}"/>
+      <param name="port" value="{{OPENSEARCH_REST_PORT}}"/>
+      <param name="scheme" value="http"/>
+      <param name="index" value="{{WEBSEARCH_OPENSEARCH_INDEX}}"/>
+      <param name="username" value=""/>
+      <param name="password" value=""/>
+      <param name="max.bulk.docs" value="100"/>
+      <param name="max.bulk.size" value="1048576"/>
+      <param name="exponential.backoff.millis" value="250"/>
+      <param name="exponential.backoff.retries" value="3"/>
+      <param name="bulk.close.timeout" value="60"/>
+    </parameters>
+    <mapping>
+      <copy>
+        <field source="title" dest="title,search"/>
+        <field source="content" dest="content,search"/>
+      </copy>
+      <rename/>
+      <remove>
+        <field source="segment"/>
+        <field source="boost"/>
+      </remove>
+    </mapping>
+  </writer>
+</writers>

@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: webSearch
+
+server:
+  address: ${WEBSEARCH_BIND_ADDRESS:127.0.0.1}
+  port: ${WEBSEARCH_HTTP_PORT:8093}
+
+websearch:
+  opensearch-url: ${WEBSEARCH_OPENSEARCH_URL:http://127.0.0.1:9200}
+  index-name: ${WEBSEARCH_OPENSEARCH_INDEX:nutch}
+  default-limit: ${WEBSEARCH_SEARCH_DEFAULT_LIMIT:5}
+  max-limit: ${WEBSEARCH_SEARCH_MAX_LIMIT:20}
+  max-query-length: ${WEBSEARCH_SEARCH_MAX_QUERY_LENGTH:300}
+  excerpt-length: ${WEBSEARCH_SEARCH_EXCERPT_LENGTH:500}
+  connect-timeout-ms: ${WEBSEARCH_OPENSEARCH_CONNECT_TIMEOUT_MS:2000}
+  socket-timeout-ms: ${WEBSEARCH_OPENSEARCH_SOCKET_TIMEOUT_MS:5000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

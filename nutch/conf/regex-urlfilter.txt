@@ -1,0 +1,4 @@
+# Only crawl the explicitly configured example seed domains.
++^https?://registers\.esma\.europa\.eu/
++^https?://data\.bis\.org/
+-.*$

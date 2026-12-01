@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+.env
+nutch/crawl-data/
+nutch/conf/index-writers.xml
