@@ -1,4 +1,4 @@
-# Only crawl the explicitly configured example seed domains.
-+^https?://registers\.esma\.europa\.eu/
-+^https?://data\.bis\.org/
+# Allow HTTP(S) links from any host so the crawler can discover external sources.
+# Crawl scope stays bounded by scoring.depth.max and the rounds/fetch-list limits.
++^https?://.*
 -.*$

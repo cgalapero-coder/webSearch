@@ -3,7 +3,7 @@
 <configuration>
   <property>
     <name>plugin.includes</name>
-    <value>protocol-http|urlfilter-regex|parse-html|index-basic|indexer-opensearch-1x|urlnormalizer-(pass|basic)|scoring-depth</value>
+    <value>nutch-extensionpoints|protocol-http|urlfilter-regex|urlfilter-ignoreexempt|parse-(html|tika)|index-basic|indexer-opensearch-1x|urlnormalizer-(pass|basic)|scoring-depth</value>
   </property>
   <property>
     <name>http.agent.name</name>
@@ -12,6 +12,14 @@
   <property>
     <name>http.robots.policy</name>
     <value>obey</value>
+  </property>
+  <property>
+    <name>db.ignore.external.links</name>
+    <value>false</value>
+  </property>
+  <property>
+    <name>scoring.depth.max</name>
+    <value>3</value>
   </property>
   <property>
     <name>fetcher.server.delay</name>
@@ -28,5 +36,9 @@
   <property>
     <name>urlfilter.regex.file</name>
     <value>regex-urlfilter.txt</value>
+  </property>
+  <property>
+    <name>http.agent.name</name>
+    <value>webSearchCrawler/0.1 (desarrollo local)</value>
   </property>
 </configuration>

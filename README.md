@@ -48,7 +48,7 @@ Fuentes consultadas:
 
 ```text
 seeds/urls.txt
-    -> Apache Nutch 1.23 (crawl acotado, robots y filtro allowlist)
+    -> Apache Nutch 1.23 (crawl acotado, robots y descubrimiento multi-dominio)
     -> plugin oficial indexer-opensearch-1x
     -> OpenSearch 1.3.x, índice técnico
 
@@ -164,15 +164,16 @@ bash ./mvnw spring-boot:run
 ```
 
 La primera vez revisa las políticas `robots.txt` y términos de uso de cada
-semilla. Nutch configura `http.robots.policy=obey`, una pausa mínima de 2 s,
-un solo hilo, allowlist de los hosts semilla, dos rondas y como máximo 20 URLs
-por ronda. Estos parámetros limitan el prototipo; no constituyen una política
-de rastreo universal. Para un crawl más amplio se debe revisar límites y
-autorización dominio por dominio.
+semilla. Nutch obedece `robots.txt`, usa un hilo y mantiene una pausa mínima de
+2 s. El filtro permite seguir enlaces HTTP/HTTPS de otros dominios; para que el
+rastreo no se expanda sin límite, cada ejecución tiene dos rondas, hasta 20 URLs
+por ronda y una profundidad máxima de tres saltos desde las semillas. Estos
+límites son del prototipo y deben revisarse antes de ampliar el rastreo.
 
-Las URLs candidatas actuales son ESMA Registers y BIS Data Portal. Se incluyen
-solo para evaluación y se pueden sustituir en `nutch/seeds/urls.txt`; no son
-fuentes aprobadas por AutomaticBroker.
+Las URLs candidatas actuales son ESMA Registers y BIS Data Portal. Son puntos
+de partida, no una lista cerrada de fuentes ni fuentes aprobadas por
+AutomaticBroker. Añade otros directorios institucionales en
+`nutch/seeds/urls.txt` cuando quieras ampliar el punto de partida.
 
 ## Windows
 
