@@ -29,9 +29,9 @@ services:
       - "--num-threads"
       - "1"
       - "--size-fetchlist"
-      - "20"
+      - "${WEBSEARCH_NUTCH_FETCH_LIST_SIZE:-50}"
       - "/data/nutch"
-      - "2"
+      - "${WEBSEARCH_NUTCH_ROUNDS:-2}"
     volumes:
       - ./nutch/conf/nutch-site.xml:/root/nutch_source/runtime/local/conf/nutch-site.xml:ro
       - ./nutch/conf/index-writers.xml:/root/nutch_source/runtime/local/conf/index-writers.xml:ro

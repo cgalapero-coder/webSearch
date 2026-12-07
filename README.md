@@ -64,15 +64,26 @@ sin exponer detalles del índice ni configuración.
 
 ## API provisional
 
-`GET /api/v1/search?q=<texto>&limit=<opcional>`
+`GET /api/v1/search?q=<texto>&limit=<opcional>&requiredTitleAny=<alternativas>&requiredAny=<alternativas>&requiredUrlAny=<alternativas>`
 
 Ejemplo:
 
 ```bash
 curl --get "http://127.0.0.1:8093/api/v1/search" \
   --data-urlencode "q=European investment funds" \
-  --data-urlencode "limit=5"
+  --data-urlencode "limit=5" \
+  --data-urlencode "requiredTitleAny=ETF|fund|equity" \
+  --data-urlencode "requiredAny=price|market data|holdings" \
+  --data-urlencode "requiredUrlAny=etf|funds|market-data"
 ```
+
+Cada parámetro `requiredTitleAny` exige que una de sus frases alternativas
+aparezca en el título. Cada `requiredAny` exige una alternativa en el título o el
+contenido. Se pueden repetir estos parámetros; todos los grupos deben coincidir.
+`requiredUrlAny` exige que una alternativa de cada grupo aparezca en la URL
+indexada. También se puede repetir; todos sus grupos deben coincidir.
+Con grupos, `q` aporta relevancia adicional; sin grupos, `q` requiere al menos
+dos términos coincidentes.
 
 Respuesta (`reason` se deriva del título disponible; `details` es un fragmento
 indexado/highlight; `risks` queda vacío para que lo evalúe `discoverSystem`):
@@ -94,7 +105,10 @@ No se inventan páginas ni resúmenes. El buscador consulta texto de los campos
 Nutch `title` y `content`, con un límite configurable. Una consulta vacía,
 demasiado larga o un límite fuera del rango devuelven `400`. Si OpenSearch no
 está disponible, devuelve `503` sin reflejar contenido de consulta en la
-respuesta o logs.
+respuesta. Cada búsqueda válida completada registra en `INFO` la consulta, los grupos
+`requiredTitleAny` y `requiredAny`, el número de sitios y hasta dos términos temáticos; además registra `site` y
+`reason` por resultado, pero no los extractos. Estos detalles tienen un TODO
+para bajar su nivel a `DEBUG` cuando termine la observación.
 
 ## Requisitos
 
@@ -135,7 +149,7 @@ usar esta configuración sin autenticación en una red compartida.
 | `OPENSEARCH_REST_PORT` | Sí para crawl | `9200` | Writer Nutch |
 | `WEBSEARCH_NUTCH_CRAWL_DIR` | No | `./nutch/crawl-data` | Script de crawl |
 | `WEBSEARCH_NUTCH_ROUNDS` | No | `2` | Script; limita rondas |
-| `WEBSEARCH_NUTCH_FETCH_LIST_SIZE` | No | `20` por ronda | Script; limita URLs de cada lista |
+| `WEBSEARCH_NUTCH_FETCH_LIST_SIZE` | No | `50` por ronda | Script; limita URLs de cada lista |
 
 El índice técnico y el host/puertos se parametrizan con estas variables. Los
 límites de API tienen defaults pequeños; `default-limit` debe ser menor o igual
@@ -163,17 +177,15 @@ export NUTCH_HOME=/path/to/apache-nutch-1.23
 bash ./mvnw spring-boot:run
 ```
 
-La primera vez revisa las políticas `robots.txt` y términos de uso de cada
-semilla. Nutch obedece `robots.txt`, usa un hilo y mantiene una pausa mínima de
-2 s. El filtro permite seguir enlaces HTTP/HTTPS de otros dominios; para que el
-rastreo no se expanda sin límite, cada ejecución tiene dos rondas, hasta 20 URLs
-por ronda y una profundidad máxima de tres saltos desde las semillas. Estos
-límites son del prototipo y deben revisarse antes de ampliar el rastreo.
+Revisa las políticas `robots.txt` y términos de uso de cada semilla antes de
+rastrearla. Nutch obedece `robots.txt`, usa un hilo y una pausa mínima de 5 s.
+El filtro permite seguir enlaces HTTP/HTTPS de otros dominios; el rastreo queda
+limitado a dos rondas, hasta 50 URLs por ronda y una profundidad máxima de tres
+saltos desde las semillas. Los sitios que cargan sus listados solo con JavaScript
+pueden requerir una URL directa a sus artículos o una integración distinta.
 
-Las URLs candidatas actuales son ESMA Registers y BIS Data Portal. Son puntos
-de partida, no una lista cerrada de fuentes ni fuentes aprobadas por
-AutomaticBroker. Añade otros directorios institucionales en
-`nutch/seeds/urls.txt` cuando quieras ampliar el punto de partida.
+Las URLs candidatas actuales incluyen ESMA Registers, BIS Data Portal y las
+páginas oficiales de [Federal Reserve](https://www.federalreserve.gov/newsevents/pressreleases.htm), [ECB](https://www.ecb.europa.eu/home/html/index.en.html), [BLS](https://www.bls.gov/newsroom/home.htm), [Bank of England](https://www.bankofengland.co.uk/news), [Eurostat](https://ec.europa.eu/eurostat/web/main/news), [World Bank](https://www.worldbank.org/en/news/all) y [OECD](https://www.oecd.org/). Para ampliar la cobertura de instrumentos se añadieron los listados oficiales de [acciones Euronext](https://live.euronext.com/en/products/equities/list), [ETF Euronext](https://live.euronext.com/en/products/etfs/list), [fondos Euronext](https://live.euronext.com/en/products/funds/list) y el [buscador de acciones Nasdaq](https://www.nasdaq.com/market-activity/stocks/screener). Son semillas de exploración: no garantizan cotizaciones completas ni que el contenido dinámico de las tablas sea indexado por Nutch. El rastreo sigue obedeciendo `robots.txt` y mantiene una pausa mínima de cinco segundos, acorde con la regla publicada por ECB. El límite es de 50 URLs por ronda (máximo configurado de dos rondas y profundidad tres); una ejecución real puede devolver menos páginas por puntuación, enlaces y reglas de cada sitio.
 
 ## Windows
 

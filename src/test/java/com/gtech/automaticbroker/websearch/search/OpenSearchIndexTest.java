@@ -62,7 +62,7 @@ class OpenSearchIndexTest {
         org.mockito.Mockito.verify(client).search(requestCaptor.capture(), eq(RequestOptions.DEFAULT));
         String request = requestCaptor.getValue().source().toString();
         assertThat(request)
-                .contains("\"title^2.0\"")
+                .contains("\"title^4.0\"")
                 .contains("\"content\"")
                 .doesNotContain("title^2^1.0");
     }

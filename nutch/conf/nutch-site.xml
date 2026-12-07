@@ -23,15 +23,15 @@
   </property>
   <property>
     <name>fetcher.server.delay</name>
-    <value>2.0</value>
+    <value>5.0</value>
   </property>
   <property>
     <name>fetcher.server.min.delay</name>
-    <value>2.0</value>
+    <value>5.0</value>
   </property>
   <property>
     <name>http.content.limit</name>
-    <value>262144</value>
+    <value>1048576</value>
   </property>
   <property>
     <name>urlfilter.regex.file</name>
