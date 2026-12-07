@@ -14,5 +14,31 @@ services:
     volumes:
       - opensearch-data:/usr/share/opensearch/data
 
+  nutch:
+    image: apache/nutch:release-1.23
+    profiles: ["crawler"]
+    depends_on:
+      - opensearch
+    entrypoint: ["crawl"]
+    command:
+      - "-i"
+      - "-s"
+      - "/opt/nutch/seeds"
+      - "-D"
+      - "http.agent.name=webSearchCrawler/0.1 (prueba local)"
+      - "--num-threads"
+      - "1"
+      - "--size-fetchlist"
+      - "${WEBSEARCH_NUTCH_FETCH_LIST_SIZE:-50}"
+      - "/data/nutch"
+      - "${WEBSEARCH_NUTCH_ROUNDS:-2}"
+    volumes:
+      - ./nutch/conf/nutch-site.xml:/root/nutch_source/runtime/local/conf/nutch-site.xml:ro
+      - ./nutch/conf/index-writers.xml:/root/nutch_source/runtime/local/conf/index-writers.xml:ro
+      - ./nutch/conf/regex-urlfilter.txt:/root/nutch_source/runtime/local/conf/regex-urlfilter.txt:ro
+      - ./nutch/seeds:/opt/nutch/seeds:ro
+      - nutch-data:/data/nutch
+
 volumes:
   opensearch-data:
+  nutch-data:

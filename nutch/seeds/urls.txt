@@ -1,2 +1,15 @@
 https://registers.esma.europa.eu/publication/
 https://data.bis.org/
+https://www.federalreserve.gov/newsevents/pressreleases.htm
+https://www.ecb.europa.eu/home/html/index.en.html
+https://www.bls.gov/newsroom/home.htm
+https://www.bankofengland.co.uk/news
+https://ec.europa.eu/eurostat/web/main/news
+https://www.worldbank.org/en/news/all
+https://www.oecd.org/
+https://live.euronext.com/en/products/equities/list
+https://live.euronext.com/en/products/etfs/list
+https://live.euronext.com/en/products/funds/list
+https://www.nasdaq.com/market-activity/stocks/screener
+
+https://live.euronext.com/en/product_directory/data/etf-all-markets/download?mics=ALXA%2cALXB%2cALXL%2cALXP%2cATFX%2cBGEM%2cENXB%2cENXL%2cETFP%2cETLX%2cEXGM%2cMERK%2cMIVX%2cMLXB%2cMOTX%2cMTAA%2cMTAH%2cMTCH%2cSEDX%2cTNLA%2cTNLB%2cVPXB%2cWOMF%2cXACD%2cXAMC%2cXAMS%2cXATL%2cXBRU%2cXDUB%2cXESM%2cXLDN%2cXLIS%2cXMLI%2cXMOT%2cXMSM%2cXOAM%2cXOAS%2cXOBD%2cXOSL%2cXPAR%2cXPMC
