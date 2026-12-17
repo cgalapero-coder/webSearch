@@ -15,6 +15,9 @@ websearch:
   excerpt-length: ${WEBSEARCH_SEARCH_EXCERPT_LENGTH:500}
   connect-timeout-ms: ${WEBSEARCH_OPENSEARCH_CONNECT_TIMEOUT_MS:2000}
   socket-timeout-ms: ${WEBSEARCH_OPENSEARCH_SOCKET_TIMEOUT_MS:5000}
+  document:
+    # Longest content returned by GET /api/v1/documents (Nutch stores at most http.content.limit bytes per page).
+    max-length: ${WEBSEARCH_DOCUMENT_MAX_LENGTH:1048576}
 
 management:
   endpoints:

@@ -1,5 +1,7 @@
 package com.gtech.automaticbroker.websearch.api;
 
+import com.gtech.automaticbroker.websearch.application.DocumentService.DocumentNotFoundException;
+
 import com.gtech.automaticbroker.websearch.application.SearchService.InvalidSearchRequestException;
 import com.gtech.automaticbroker.websearch.search.SearchException;
 import org.slf4j.Logger;
@@ -19,6 +21,12 @@ public class ApiExceptionHandler {
     public ResponseEntity<ApiError> invalidRequest(InvalidSearchRequestException exception) {
         return ResponseEntity.badRequest().body(new ApiError(
                 "INVALID_SEARCH_REQUEST", exception.getMessage(), Instant.now()));
+    }
+
+    @ExceptionHandler(DocumentNotFoundException.class)
+    public ResponseEntity<ApiError> documentNotFound(DocumentNotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiError(
+                "DOCUMENT_NOT_FOUND", exception.getMessage(), Instant.now()));
     }
 
     @ExceptionHandler(SearchException.class)
