@@ -1,4 +1,15 @@
-# Allow HTTP(S) links from any host so the crawler can discover external sources.
+# Rules are applied in order; the first match decides.
+# Wikipedia: only the index composition pages listed in seeds/urls.txt, never the rest of the encyclopedia.
++^https://en\.wikipedia\.org/wiki/(IBEX_35|DAX|CAC_40|EURO_STOXX_50|FTSE_MIB|AEX_index|FTSE_100_Index|List_of_S%26P_500_companies|Nasdaq-100|Dow_Jones_Industrial_Average)$
+-^https?://([a-z0-9-]+\.)*wikipedia\.org/
+-^https?://([a-z0-9-]+\.)*wikimedia(foundation)?\.org/
+# PR Newswire: company press releases and their listing pages only.
++^https://www\.prnewswire\.com/news-releases/
+-^https?://([a-z0-9-]+\.)*prnewswire\.com/
+# Nasdaq Trader: only the official symbol directory files.
++^https://www\.nasdaqtrader\.com/dynamic/SymDir/(nasdaqlisted|otherlisted)\.txt$
+-^https?://([a-z0-9-]+\.)*nasdaqtrader\.com/
+# Allow HTTP(S) links from any other host so the crawler can discover external sources.
 # Crawl scope stays bounded by scoring.depth.max and the rounds/fetch-list limits.
 +^https?://.*
 -.*$

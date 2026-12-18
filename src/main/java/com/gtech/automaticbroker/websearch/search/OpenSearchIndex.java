@@ -17,12 +17,17 @@ import org.opensearch.search.fetch.subphase.highlight.HighlightBuilder;
 import org.springframework.stereotype.Repository;
 
 import java.io.IOException;
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
+import java.util.Optional;
+import org.opensearch.action.get.GetRequest;
+import org.opensearch.action.get.GetResponse;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 @Repository
-public class OpenSearchIndex implements SearchIndex {
+public class OpenSearchIndex implements SearchIndex, DocumentIndex {
     private final RestHighLevelClient client;
     private final SearchProperties properties;
 
@@ -144,6 +149,40 @@ public class OpenSearchIndex implements SearchIndex {
         }
         alternatives.minimumShouldMatch(1);
         return alternatives;
+    }
+
+    @Override
+    public Optional<IndexedDocument> findByUrl(String url) {
+        try {
+            // The Nutch OpenSearch writer uses the page URL as document id.
+            GetResponse response = client.get(new GetRequest(properties.indexName(), url), RequestOptions.DEFAULT);
+            if (!response.isExists()) {
+                return Optional.empty();
+            }
+            Map<String, Object> source = response.getSourceAsMap();
+            String indexedUrl = stringValue(source.get("url"));
+            return Optional.of(new IndexedDocument(indexedUrl.isBlank() ? url : indexedUrl,
+                    stringValue(source.get("title")), stringValue(source.get("content")),
+                    instantValue(source.get("tstamp"))));
+        } catch (OpenSearchStatusException exception) {
+            if (exception.status() == RestStatus.NOT_FOUND) {
+                return Optional.empty();
+            }
+            throw new SearchException("The local search index could not read the document", exception);
+        } catch (IOException | RuntimeException exception) {
+            throw new SearchException("The local search index could not read the document", exception);
+        }
+    }
+
+    private Instant instantValue(Object value) {
+        if (!(value instanceof String text) || text.isBlank()) {
+            return null;
+        }
+        try {
+            return Instant.parse(text);
+        } catch (DateTimeParseException exception) {
+            return null;
+        }
     }
 
     private SearchResult toResult(SearchHit hit) {

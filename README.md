@@ -101,6 +101,20 @@ indexado/highlight; `risks` queda vacío para que lo evalúe `discoverSystem`):
 }
 ```
 
+### Texto completo de una URL
+
+`GET /api/v1/documents?url=<url>` devuelve el texto indexado de esa URL exacta
+(prueba también con o sin barra final). Lo usa BI para extraer instrumentos de
+la página entera en lugar del extracto de búsqueda:
+
+```json
+{"url":"https://…","title":"…","content":"…","contentLength":9764,"truncated":false,"indexedAt":"2026-12-07T12:11:14.463Z"}
+```
+
+`content` se corta en `WEBSEARCH_DOCUMENT_MAX_LENGTH` caracteres. Si la URL no
+está indexada responde `404 DOCUMENT_NOT_FOUND`; si la URL no es HTTP(S) válida,
+`400`; si OpenSearch no responde, `503`.
+
 No se inventan páginas ni resúmenes. El buscador consulta texto de los campos
 Nutch `title` y `content`, con un límite configurable. Una consulta vacía,
 demasiado larga o un límite fuera del rango devuelven `400`. Si OpenSearch no
@@ -141,6 +155,7 @@ usar esta configuración sin autenticación en una red compartida.
 | `WEBSEARCH_SEARCH_MAX_LIMIT` | No | `20` | Servicio de búsqueda |
 | `WEBSEARCH_SEARCH_MAX_QUERY_LENGTH` | No | `300` caracteres | Validación de API |
 | `WEBSEARCH_SEARCH_EXCERPT_LENGTH` | No | `500` caracteres | Fragmentos de respuesta |
+| `WEBSEARCH_DOCUMENT_MAX_LENGTH` | No | `1048576` caracteres | Texto máximo de `/api/v1/documents` |
 | `WEBSEARCH_OPENSEARCH_CONNECT_TIMEOUT_MS` | No | `2000` ms | Cliente REST |
 | `WEBSEARCH_OPENSEARCH_SOCKET_TIMEOUT_MS` | No | `5000` ms | Cliente REST |
 | `OPENSEARCH_HTTP_PORT` | No | `9200` | Mapeo local de Docker Compose |
@@ -185,7 +200,14 @@ saltos desde las semillas. Los sitios que cargan sus listados solo con JavaScrip
 pueden requerir una URL directa a sus artículos o una integración distinta.
 
 Las URLs candidatas actuales incluyen ESMA Registers, BIS Data Portal y las
-páginas oficiales de [Federal Reserve](https://www.federalreserve.gov/newsevents/pressreleases.htm), [ECB](https://www.ecb.europa.eu/home/html/index.en.html), [BLS](https://www.bls.gov/newsroom/home.htm), [Bank of England](https://www.bankofengland.co.uk/news), [Eurostat](https://ec.europa.eu/eurostat/web/main/news), [World Bank](https://www.worldbank.org/en/news/all) y [OECD](https://www.oecd.org/). Para ampliar la cobertura de instrumentos se añadieron los listados oficiales de [acciones Euronext](https://live.euronext.com/en/products/equities/list), [ETF Euronext](https://live.euronext.com/en/products/etfs/list), [fondos Euronext](https://live.euronext.com/en/products/funds/list) y el [buscador de acciones Nasdaq](https://www.nasdaq.com/market-activity/stocks/screener). Son semillas de exploración: no garantizan cotizaciones completas ni que el contenido dinámico de las tablas sea indexado por Nutch. El rastreo sigue obedeciendo `robots.txt` y mantiene una pausa mínima de cinco segundos, acorde con la regla publicada por ECB. El límite es de 50 URLs por ronda (máximo configurado de dos rondas y profundidad tres); una ejecución real puede devolver menos páginas por puntuación, enlaces y reglas de cada sitio.
+páginas oficiales de [Federal Reserve](https://www.federalreserve.gov/newsevents/pressreleases.htm), [ECB](https://www.ecb.europa.eu/home/html/index.en.html), [BLS](https://www.bls.gov/newsroom/home.htm), [Bank of England](https://www.bankofengland.co.uk/news), [Eurostat](https://ec.europa.eu/eurostat/web/main/news), [World Bank](https://www.worldbank.org/en/news/all) y [OECD](https://www.oecd.org/). Para ampliar la cobertura de instrumentos se añadieron los listados oficiales de [acciones Euronext](https://live.euronext.com/en/products/equities/list), [ETF Euronext](https://live.euronext.com/en/products/etfs/list), [fondos Euronext](https://live.euronext.com/en/products/funds/list) y el [buscador de acciones Nasdaq](https://www.nasdaq.com/market-activity/stocks/screener). Para que BI encuentre instrumentos concretos se añadieron además (2026-12-17) la
+composición de índices en Wikipedia (IBEX 35, DAX, CAC 40, EURO STOXX 50, FTSE MIB,
+AEX, FTSE 100, S&P 500, Nasdaq-100 y Dow Jones), los ficheros oficiales de
+símbolos de Nasdaq Trader (`nasdaqlisted.txt` y `otherlisted.txt`) y los listados
+de notas de prensa de PR Newswire. `regex-urlfilter.txt` limita esos dominios a
+esas páginas (y, en PR Newswire, a `/news-releases/`), para que el rastreo no se
+extienda por toda la Wikipedia. GlobeNewswire y Business Wire responden 403 al
+rastreador y no se incluyen. Son semillas de exploración: no garantizan cotizaciones completas ni que el contenido dinámico de las tablas sea indexado por Nutch. El rastreo sigue obedeciendo `robots.txt` y mantiene una pausa mínima de cinco segundos, acorde con la regla publicada por ECB. El límite es de 50 URLs por ronda (máximo configurado de dos rondas y profundidad tres); una ejecución real puede devolver menos páginas por puntuación, enlaces y reglas de cada sitio.
 
 ## Windows
 

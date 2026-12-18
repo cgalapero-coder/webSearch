@@ -13,3 +13,19 @@ https://live.euronext.com/en/products/funds/list
 https://www.nasdaq.com/market-activity/stocks/screener
 
 https://live.euronext.com/en/product_directory/data/etf-all-markets/download?mics=ALXA%2cALXB%2cALXL%2cALXP%2cATFX%2cBGEM%2cENXB%2cENXL%2cETFP%2cETLX%2cEXGM%2cMERK%2cMIVX%2cMLXB%2cMOTX%2cMTAA%2cMTAH%2cMTCH%2cSEDX%2cTNLA%2cTNLB%2cVPXB%2cWOMF%2cXACD%2cXAMC%2cXAMS%2cXATL%2cXBRU%2cXDUB%2cXESM%2cXLDN%2cXLIS%2cXMLI%2cXMOT%2cXMSM%2cXOAM%2cXOAS%2cXOBD%2cXOSL%2cXPAR%2cXPMC
+https://en.wikipedia.org/wiki/IBEX_35
+https://en.wikipedia.org/wiki/DAX
+https://en.wikipedia.org/wiki/CAC_40
+https://en.wikipedia.org/wiki/EURO_STOXX_50
+https://en.wikipedia.org/wiki/FTSE_MIB
+https://en.wikipedia.org/wiki/AEX_index
+https://en.wikipedia.org/wiki/FTSE_100_Index
+https://en.wikipedia.org/wiki/List_of_S%26P_500_companies
+https://en.wikipedia.org/wiki/Nasdaq-100
+https://en.wikipedia.org/wiki/Dow_Jones_Industrial_Average
+https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt
+https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt
+https://www.prnewswire.com/news-releases/financial-services-latest-news/financial-services-latest-news-list/
+https://www.prnewswire.com/news-releases/business-technology-latest-news/business-technology-latest-news-list/
+https://www.prnewswire.com/news-releases/energy-latest-news/energy-latest-news-list/
+https://www.prnewswire.com/news-releases/health-latest-news/health-latest-news-list/
